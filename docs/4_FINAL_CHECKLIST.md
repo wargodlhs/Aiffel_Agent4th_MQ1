@@ -41,7 +41,7 @@ S5는 기준일을 12/18로 바꾸므로 **각 단계의 맨 마지막**에 확�
 | 항목 | MVP 결정 (요약) | 확인 방법 | 1단계 단위 | 1단계 결과 | 2단계 단위 | 2단계 결과 | 비고 |
 |---|---|---|---|---|---|---|---|
 | 비밀 키·토큰 | 화면엔 공개 키만, 서비스 롤 키는 앱에 없음 | 저장소·`front/`에서 `service_role`·`secret` 검색 결과 0 | U7 | 미확인 | U9→U10 | 미확인 | |
-| 이메일 확인·커스텀 SMTP | 이메일 확인 끔, SMTP 생략 | Dashboard Auth 설정 화면 | U2 | 미확인 | U10 | 미확인 | |
+| 이메일 확인·커스텀 SMTP | 이메일 확인 끔, SMTP 생략 | Dashboard Auth 설정 화면 | U2 | 통과 (12/18, `/auth/v1/settings` 응답 `mailer_autoconfirm: true`·`email: true`) | U10 | 미확인 | |
 | 비밀번호 정책 👤 | 8자 이상 + 대·소문자·숫자 | 규칙에 못 미치는 비밀번호로 가입 시도 → 거부 | U2(설정)→U7 | 미확인 | U10 | 미확인 | |
 | CAPTCHA·rate limit | 생략, Supabase 기본 rate limit만 | 확인 없음 (결정 기록) | — | 해당 없음 | — | 해당 없음 | |
 | RLS | 1단계: 서버 검사 + Render에서 SQLite 모드 시작 거부 / 2단계: 모든 테이블 RLS, `select`만, 허용 목록 계정만 | 1단계: `RENDER=1`·`DATA_SOURCE=sqlite`로 시작 → 거부 / 2단계: advisor 경고 0 + 2절 차단 확인 | U5→U7 | 미확인 | U8→U10 | 미확인 | |
@@ -68,3 +68,4 @@ S·7절·보안 점검 항목에 직접 대응하지 않는 단위(U1, U2 등)�
 | 단위 | 확인 | 결과 |
 |---|---|---|
 | U1 | `cd back; npm install` 성공 / `git status`에 `.env`·`DB/local/`이 안 보임 | 통과 (12/18, node_modules 지우고 다시 `npm install` 성공·취약점 0, `git check-ignore`로 `back/.env`·`DB/local/dev.sqlite` 무시 확인, `git status`에 둘 다 없음) |
+| U2 | `.env`에 URL·공개 키가 들어감 / Dashboard Auth 설정이 명세 8절 1단계 열과 같음 | 통과 (12/18, `.env`에 URL·공개 키 입력·git 무시 확인, `LOCAL_VIEWER_EMAIL` 입력됨(값은 확인 안 함). Auth: 이메일 로그인 켬·이메일 확인 끔·가입 허용을 API로 확인. 비밀번호 정책·Site URL·리다이렉트는 사용자가 설정했다고 알려 옴, 화면 미확인 → 비밀번호 정책은 U7, URL은 U10에서 재확인) |
