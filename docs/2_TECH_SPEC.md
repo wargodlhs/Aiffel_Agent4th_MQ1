@@ -306,7 +306,7 @@ PRD 5절을 코드 규칙으로 옮긴 것입니다. DB·네트워크를 모르�
 
 ## 8. Supabase Auth 설정
 
-1단계를 시작할 때 Supabase 무료 프로젝트를 만들고(리전 서울 `ap-northeast-2`) 로그인만 씁니다. 2단계에서 같은 프로젝트에 DB를 채웁니다.
+1단계를 시작할 때 Supabase 무료 프로젝트를 만들고(계획은 서울 `ap-northeast-2`였으나 실제 프로젝트는 `eu-north-1`에 만들어짐) 로그인만 씁니다. 2단계에서 같은 프로젝트에 DB를 채웁니다.
 
 | 설정 | MVP 값 | 1단계 | 2단계 (배포 후) |
 |---|---|---|---|
@@ -389,7 +389,7 @@ S5 확인: `add_day_2026-12-18.sql`을 dev.sqlite에 넣는 명령(`reset-local.
 | 1 | 4장 스키마를 Postgres 문법으로 `DB/supabase/migrations/`에 작성 (테이블·제약·뷰·`app_viewers`·`is_viewer`·RLS·grant) | 파일 |
 | 2 | 마이그레이션 적용 | Supabase MCP `apply_migration` |
 | 3 | `seed.sql` 실행 | MCP `execute_sql` |
-| 4 | advisor 점검, 경고 0 확인 | MCP `get_advisors` |
+| 4 | advisor 점검, 의도된 경고(`is_viewer` 실행 가능 WARN, 유출 비밀번호 보호 WARN, `app_viewers` 정책 없음 INFO) 외 0 확인 | MCP `get_advisors` |
 | 5 | 내 계정을 `app_viewers`에 등록 (커밋 안 함) | MCP `execute_sql` |
 | 6 | `back/src/data/supabase.js` 작성, `back/.env`를 `DATA_SOURCE=supabase`로 바꿔 내 PC에서 PRD 6·7절 확인 | — |
 
@@ -411,7 +411,7 @@ S5 확인: `add_day_2026-12-18.sql`을 dev.sqlite에 넣는 명령(`reset-local.
 | 이메일 확인·커스텀 SMTP | MVP에서는 이메일 확인 끄고 SMTP 생략. 허용 목록으로 접근을 막으므로 가짜 이메일 가입은 무해 | Auth 설정 화면 |
 | 비밀번호 정책 | 8자 이상 + 대·소문자·숫자. 유출 검사 생략 | 규칙 미달 비밀번호로 가입 시도 → 거부 |
 | CAPTCHA·rate limit | 생략. Supabase 기본 rate limit만 | — |
-| RLS | 2단계: 모든 테이블 RLS 켬, `select`만 허용, 허용 목록 계정만. 1단계(SQLite)는 서버 검사뿐이며 Render에서 SQLite 모드로 시작 못 함 | advisor 경고 0 + PRD 7절 차단 확인 |
+| RLS | 2단계: 모든 테이블 RLS 켬, `select`만 허용, 허용 목록 계정만. 1단계(SQLite)는 서버 검사뿐이며 Render에서 SQLite 모드로 시작 못 함 | advisor 경고가 의도된 것 외 0 + PRD 7절 차단 확인 |
 | 서버 권한 함수 | `is_viewer()` 하나. `security definer`, `search_path = ''`, 실행 권한은 `authenticated`만 | advisor |
 | 도메인·HTTPS | Render 기본 `*.onrender.com` 주소(HTTPS 자동). 커스텀 도메인 없음 | 브라우저 주소창 |
 | Site URL·리다이렉트 | 배포 주소만 등록, localhost 제거 | Auth URL 설정 화면 |

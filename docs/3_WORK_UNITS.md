@@ -74,7 +74,7 @@
 | 확인 | MCP `get_project_url`·`get_publishable_keys`로 받은 값이 `.env`에 들어감 / Dashboard Auth 설정이 명세 8절 표의 1단계 열과 같음 |
 | 선행 | 없음 |
 
-1. 🔧 MCP `create_project` (서울 `ap-northeast-2`, 무료) — 👤 **생성 승인**. 이미 있는 다른 스터디 프로젝트는 쓰지도 건드리지도 않습니다
+1. 🔧 MCP `create_project` (계획은 서울 `ap-northeast-2`, 실제는 `eu-north-1`, 무료) — 👤 **생성 승인**. 이미 있는 다른 스터디 프로젝트는 쓰지도 건드리지도 않습니다
 2. 🔧 MCP `get_project_url`, `get_publishable_keys` → `back/.env`
 3. 👤 **Dashboard → Authentication 설정** (MCP에 도구 없음): 이메일+비밀번호 켬, 이메일 확인 끔, 비밀번호 8자 이상·대소문자·숫자, Site URL·리다이렉트 = `http://localhost:3000`
 4. 👤 `LOCAL_VIEWER_EMAIL`에 넣을 내 이메일을 직접 `.env`에 적음 (채팅·저장소에 남기지 않음)
