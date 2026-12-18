@@ -145,7 +145,7 @@
 |---|---|
 | 목적 | 같은 테이블·뷰를 Supabase Postgres에 만들고, 허용 목록 + RLS로 DB에서 접근을 막는다 (명세 4.4절, 11.2 순서 1~5) |
 | 만드는·고치는 파일 | `DB/supabase/migrations/<시간>_init.sql`(테이블·제약·뷰 `security_invoker`), `DB/supabase/migrations/<시간>_access.sql`(`app_viewers`·`is_viewer()`·RLS·grant). 이메일이 든 등록 SQL은 **파일로 만들지 않음** |
-| 확인 | ① 🔧 MCP `list_tables`에 5개(`ad_units`, 소스 3개, `app_viewers`) + RLS 켜짐 ② 🔧 `execute_sql`로 행 수가 SQLite와 같음 ③ 🔧 `get_advisors`(security·performance) 경고 0 ④ **7절 중복·값 규칙**: Postgres에서도 제약 오류 ⑤ **7절 로그인 없이**: 공개 키만으로 REST `GET /rest/v1/stats_admanager` → 빈 결과 또는 거부 |
+| 확인 | ① 🔧 MCP `list_tables`에 5개(`ad_units`, 소스 3개, `app_viewers`) + RLS 켜짐 ② 🔧 `execute_sql`로 행 수가 SQLite와 같음 ③ 🔧 `get_advisors`(security·performance) 경고 0 (의도된 것 제외: `is_viewer` 실행 가능 WARN, 유출 비밀번호 보호 WARN, `app_viewers` 정책 없음 INFO) ④ **7절 중복·값 규칙**: Postgres에서도 제약 오류 ⑤ **7절 로그인 없이**: 공개 키만으로 REST `GET /rest/v1/stats_admanager` → 빈 결과 또는 거부 |
 | 선행 | U7 |
 
 1. 🔧 MCP `apply_migration` ×2
