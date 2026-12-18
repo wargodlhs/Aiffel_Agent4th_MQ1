@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>애드유닛 점검판</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">애드유닛 점검판</span>
+    <button id="logout" class="quiet" type="button" hidden>로그아웃</button>
+  </header>
+
+  <!-- 로그인 영역: 로그인 전에는 이것만 보임 -->
+  <main id="login-view" class="login" hidden>
+    <h1>로그인</h1>
+    <p class="lead">허용된 계정으로 로그인하면 애드유닛별 매출 표를 볼 수 있습니다.</p>
+    <form id="login-form" novalidate>
+      <label for="email">이메일</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">비밀번호</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p class="hint">비밀번호는 8자 이상이며 대문자, 소문자, 숫자를 모두 포함해야 합니다.</p>
+      <p id="login-message" class="message" role="alert" hidden></p>
+      <div class="actions">
+        <button id="signin" class="primary" type="submit">로그인</button>
+        <button id="signup" class="secondary" type="button">가입</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 표 영역: 로그인 뒤에만 보임 -->
+  <main id="board-view" class="board" hidden>
+    <div class="headline">
+      <h1 id="base-date"></h1>
+      <p id="base-date-note" class="note"></p>
+    </div>
+
+    <div id="toolbar" class="toolbar" hidden>
+      <ul class="legend" aria-label="범례">
+        <li><span class="swatch up">↑</span>주의: 전날·전주 대비 모두 5% 이상 오름</li>
+        <li><span class="swatch down">↓</span>주의: 모두 5% 이상 내림</li>
+        <li><span class="swatch stopped">중단?</span>요청은 있는데 노출이 0</li>
+        <li><span class="swatch none">–</span>데이터 없음</li>
+      </ul>
+      <div class="segmented" role="group" aria-label="정렬">
+        <button id="sort-default" type="button" aria-pressed="true">기본 순서</button>
+        <button id="sort-warn" type="button" aria-pressed="false">주의 먼저</button>
+      </div>
+    </div>
+
+    <p id="board-status" class="status" role="status"></p>
+    <div id="table-wrap" class="table-wrap" hidden>
+      <table id="board-table"></table>
+    </div>
+  </main>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
