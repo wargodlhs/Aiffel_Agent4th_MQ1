@@ -4,7 +4,6 @@
 
 https://ad-slot-status.onrender.com
 
-- Render 무료 서비스라 15분 동안 요청이 없으면 잠들고, 다음 첫 접속은 1분 가까이 걸릴 수 있습니다.
 - 허용된 계정만 볼 수 있습니다. 허용되지 않은 계정은 가입·로그인해도 "이 계정은 볼 권한이 없습니다"가 나옵니다.
 - 화면의 데이터는 모두 가상 값입니다(예: `/0000/app_a/home_banner`).
 
@@ -22,7 +21,7 @@ https://ad-slot-status.onrender.com
 
 용어: **애드유닛**은 앱의 광고 지면 하나(표의 한 열), **소스**는 성과 숫자를 따로 보여 주는 곳(Ad Manager, 소스 B, 소스 C)입니다.
 
-범위 밖(만들지 않음): Ad Manager API 연동, CSV 업로드, 화면에서 값 입력·수정, 알림, 그래프. 자세한 범위와 성공 조건은 [docs/1_PRD.md](docs/1_PRD.md)에 있습니다.
+범위 밖(만들지 않음): Ad Manager API 연동, CSV 업로드, 화면에서 값 입력·수정, 알림, 그래프. 자세한 범위와 성공 조건은 [PRD.md](PRD.md)에 있습니다.
 
 ## 3. APP 사용 방법
 
@@ -62,6 +61,7 @@ https://ad-slot-status.onrender.com
 ```
 ad-slot-status/
 ├─ README.md                  이 문서
+├─ PRD.md                     기획 문서: 무엇을, 어디까지
 ├─ CLAUDE.md                  Claude Code 작업 규칙
 ├─ .mcp.json                  Supabase·Render MCP 설정
 ├─ package.json               최상위 패키지 설정
@@ -84,10 +84,9 @@ ad-slot-status/
 │  ├─ seed/                   가상 데이터 (seed.sql, 하루치 추가 add_day_*.sql, 생성 스크립트)
 │  └─ scripts/reset-local.mjs 로컬 SQLite 다시 만들기
 └─ docs/
-   ├─ 1_PRD.md                무엇을, 어디까지
-   ├─ 2_TECH_SPEC.md          어떻게
-   ├─ 3_WORK_UNITS.md         작업 순서와 단위별 확인 방법
-   ├─ 4_FINAL_CHECKLIST.md    확인 결과 기록
+   ├─ TECH_SPEC.md          어떻게
+   ├─ WORK_UNITS.md         작업 순서와 단위별 확인 방법
+   ├─ FINAL_CHECKLIST.md    확인 결과 기록
    ├─ README.md               문서 목록
    └─ images/                 README 캡처 이미지
 ```
@@ -100,27 +99,11 @@ ad-slot-status/
                     └──▶ [Supabase]  로그인(Auth) + DB(Postgres, RLS)
 ```
 
-| 단계 | 화면·서버 | 데이터 | 로그인 |
-|---|---|---|---|
-| 1단계: 내 PC | Node 서버 하나 (`http://localhost:3000`) | SQLite 파일 | Supabase 클라우드 Auth |
-| 2단계: 배포 | Render Web Service 하나 | Supabase Postgres + RLS | Supabase 클라우드 Auth (같은 프로젝트) |
-
-## 실행 방법 (1단계, 내 PC)
-
-Node 22.13 이상이 필요합니다. 저장소 최상위에서 실행합니다.
-
-```powershell
-node DB/scripts/reset-local.mjs     # dev.sqlite를 schema.sql + seed.sql로 다시 만듦
-cd back; npm install; npm run dev   # http://localhost:3000 (화면 + API)
-npm test                            # back/ 안에서: 판정 로직 단위 테스트
-```
-
-- `back/.env`가 필요합니다. 변수 이름은 `back/.env.example`을 보고, 값은 직접 넣습니다(커밋하지 않음).
-- 하루치 추가 확인: `node DB/scripts/reset-local.mjs --add-day` 실행 뒤 새로고침 → 기준일이 12/18로 바뀝니다.
+화면은 빌드 없는 HTML·JavaScript, 서버는 Node.js + Express입니다.
 
 ## 확인 결과
 
-성공 조건 S1~S5, 차단 확인 5줄, 운영 전 보안 점검은 1단계(내 PC)와 2단계(배포 주소) 모두 통과했습니다. 근거는 [docs/4_FINAL_CHECKLIST.md](docs/4_FINAL_CHECKLIST.md)에 있습니다.
+성공 조건 S1~S5, 차단 확인 5줄, 운영 전 보안 점검은 1단계(내 PC)와 2단계(배포 주소) 모두 통과했습니다. 근거는 [docs/FINAL_CHECKLIST.md](docs/FINAL_CHECKLIST.md)에 있습니다.
 
 ## 참고
 
