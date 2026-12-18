@@ -62,6 +62,8 @@ https://ad-slot-status.onrender.com
 ad-slot-status/
 ├─ README.md                  이 문서
 ├─ PRD.md                     기획 문서: 무엇을, 어디까지
+├─ retrospective.md           회고록
+├─ AI_CONVERSATION.md         AI와 나눈 대화 발췌, 가장 효과적이었던 프롬프트
 ├─ CLAUDE.md                  Claude Code 작업 규칙
 ├─ .mcp.json                  Supabase·Render MCP 설정
 ├─ package.json               최상위 패키지 설정
